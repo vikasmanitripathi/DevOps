@@ -1,0 +1,31 @@
+steps:
+  - id: init
+    name: hashicorp/terraform:1.8.5
+    dir: DevOps
+    entrypoint: sh
+    args:
+      - -c
+      - terraform -chdir=infra init -input=false
+
+  - id: plan
+    name: hashicorp/terraform:1.8.5
+    dir: DevOps
+    entrypoint: sh
+    args:
+      - -c
+      - terraform -chdir=infra plan -input=false -var="project_id=${PROJECT_ID}" -var="region=${_REGION}" -var="zone=${_ZONE}" -out=tfplan
+
+  - id: apply
+    name: hashicorp/terraform:1.8.5
+    dir: DevOps
+    entrypoint: sh
+    args:
+      - -c
+      - terraform -chdir=infra apply -auto-approve -input=false tfplan
+
+substitutions:
+  _REGION: us-central1
+  _ZONE: us-central1-a
+
+options:
+  logging: CLOUD_LOGGING_ONLY

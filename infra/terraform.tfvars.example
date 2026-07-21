@@ -1,0 +1,8 @@
+project_id       = "YOUR_GCP_PROJECT_ID"
+region           = "us-central1"
+zone             = "us-central1-a"
+vm_name          = "nginx-dev-vm"
+machine_type    = "e2-medium"
+mig_target_size  = 2
+bucket_name      = "your-unique-nginx-bucket"
+bucket_location  = "US"
